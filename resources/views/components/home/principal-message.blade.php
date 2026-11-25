@@ -18,7 +18,7 @@
                     @if ($siteSetting?->principal_photo)
                         <img src="{{ asset('storage/' . $siteSetting->principal_photo) }}" alt="Foto {{ $principalName }}"
                             loading="lazy" width="900" height="1100"
-                            class="aspect-[4/5] w-full rounded-[1.5rem] object-cover shadow-lift">
+                            class="aspect-4/5 w-full rounded-3xl object-cover shadow-lift">
                     @endif
                 </div>
             </div>

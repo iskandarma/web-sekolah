@@ -47,6 +47,12 @@ class SettingForm
                     ]),
                 FileUpload::make('hero_image')
                     ->image(),
+                RichEditor::make('vision')
+                    ->columnSpanFull(),
+                RichEditor::make('mission')
+                    ->columnSpanFull(),
+                RichEditor::make('school_values')
+                    ->columnSpanFull(),
                 Textarea::make('address')
                     ->columnSpanFull(),
                 TextInput::make('phone')

@@ -27,5 +27,8 @@ class Setting extends Model
         'principal_position',
         'principal_photo',
         'principal_message',
+        'vision',
+        'mission',
+        'school_values',
     ];
 }

@@ -37,6 +37,15 @@ class SettingsTable
                     ->disk('public'),
                 ImageColumn::make('hero_image')
                     ->disk('public'),
+                TextColumn::make('vision')
+                    ->limit(50)
+                    ->searchable(),
+                TextColumn::make('mission')
+                    ->limit(50)
+                    ->searchable(),
+                TextColumn::make('school_values')
+                    ->limit(50)
+                    ->searchable(),
                 TextColumn::make('phone')
                     ->searchable(),
                 TextColumn::make('email')
