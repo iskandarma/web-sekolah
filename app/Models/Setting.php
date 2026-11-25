@@ -22,6 +22,10 @@ class Setting extends Model
         'maps',
         'facebook',
         'instagram',
-        'youtube'
+        'youtube',
+        'principal_name',
+        'principal_position',
+        'principal_photo',
+        'principal_message',
     ];
 }

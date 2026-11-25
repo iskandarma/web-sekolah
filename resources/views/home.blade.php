@@ -2,7 +2,7 @@
 
 <x-layouts.public title="{{ $schoolName }} — Sekolah Unggul & Berkarakter" description="Profil resmi {{ $schoolName }}: program akademik, prestasi siswa, berita, agenda kegiatan, galeri sekolah, dan informasi PPDB.">
     <x-home.hero-section />
-    <x-home.principal-message />
+    <x-home.principal-message :excerpt="true" />
     <x-home.statistics />
     <x-home.latest-news />
     <x-home.upcoming-events />

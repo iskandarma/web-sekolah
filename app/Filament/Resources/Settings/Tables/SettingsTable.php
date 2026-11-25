@@ -22,6 +22,15 @@ class SettingsTable
                     ->searchable(),
                 TextColumn::make('slogan')
                     ->searchable(),
+                TextColumn::make('principal_name')
+                    ->searchable(),
+                TextColumn::make('principal_position')
+                    ->searchable(),
+                ImageColumn::make('principal_photo')
+                    ->disk('public'),
+                TextColumn::make('principal_message')
+                    ->limit(50)
+                    ->searchable(),
                 ImageColumn::make('logo')
                     ->disk('public'),
                 ImageColumn::make('favicon')

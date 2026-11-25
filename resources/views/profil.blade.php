@@ -15,7 +15,7 @@
             @endforeach
         </ul>
     </section>
-    <x-home.principal-message />
+    <x-home.principal-message/>
     <x-home.statistics />
     <x-home.cta-section />
 </x-layouts.public>

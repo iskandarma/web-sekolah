@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Settings\Schemas;
 
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Schemas\Schema;
@@ -16,6 +17,17 @@ class SettingForm
                 TextInput::make('school_name')
                     ->required(),
                 TextInput::make('slogan'),
+                TextInput::make('principal_name'),
+                TextInput::make('principal_position'),
+                FileUpload::make('principal_photo')
+                    ->image()
+                    ->disk('public')
+                    ->directory('images/principle')
+                    ->visibility('public')
+                    ->maxSize(2048)
+                    ->preserveFilenames(),
+                RichEditor::make('principal_message')
+                    ->columnSpanFull(),
                 FileUpload::make('logo')
                     ->image()
                     ->disk('public')
