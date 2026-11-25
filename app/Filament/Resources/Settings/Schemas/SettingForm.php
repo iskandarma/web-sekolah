@@ -16,7 +16,13 @@ class SettingForm
                 TextInput::make('school_name')
                     ->required(),
                 TextInput::make('slogan'),
-                TextInput::make('logo'),
+                FileUpload::make('logo')
+                    ->image()
+                    ->disk('public')
+                    ->directory('images/logo')
+                    ->visibility('public')
+                    ->maxSize(2048)
+                    ->preserveFilenames(),
                 TextInput::make('favicon'),
                 FileUpload::make('hero_image')
                     ->image(),

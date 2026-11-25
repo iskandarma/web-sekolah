@@ -22,11 +22,12 @@ class SettingsTable
                     ->searchable(),
                 TextColumn::make('slogan')
                     ->searchable(),
-                TextColumn::make('logo')
-                    ->searchable(),
+                ImageColumn::make('logo')
+                    ->disk('public'),
                 TextColumn::make('favicon')
                     ->searchable(),
-                ImageColumn::make('hero_image'),
+                ImageColumn::make('hero_image')
+                    ->disk('public'),
                 TextColumn::make('phone')
                     ->searchable(),
                 TextColumn::make('email')
