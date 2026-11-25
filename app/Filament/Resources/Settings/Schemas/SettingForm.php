@@ -23,7 +23,16 @@ class SettingForm
                     ->visibility('public')
                     ->maxSize(2048)
                     ->preserveFilenames(),
-                TextInput::make('favicon'),
+                FileUpload::make('favicon')
+                    ->image()
+                    ->disk('public')
+                    ->directory('images/favicon')
+                    ->visibility('public')
+                    ->acceptedFileTypes([
+                        'image/x-icon',
+                        'image/png',
+                        'image/svg+xml',
+                    ]),
                 FileUpload::make('hero_image')
                     ->image(),
                 Textarea::make('address')

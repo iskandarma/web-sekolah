@@ -24,8 +24,8 @@ class SettingsTable
                     ->searchable(),
                 ImageColumn::make('logo')
                     ->disk('public'),
-                TextColumn::make('favicon')
-                    ->searchable(),
+                ImageColumn::make('favicon')
+                    ->disk('public'),
                 ImageColumn::make('hero_image')
                     ->disk('public'),
                 TextColumn::make('phone')
