@@ -1,6 +1,7 @@
 @php
     $schoolName = $siteSetting?->school_name ?? config('school.name');
     $slogan = $siteSetting?->slogan ?: config('school.hero.headline');
+    $heroImage = $siteSetting?->hero_image ?: config('school.hero.image');
 @endphp
 
 <section aria-labelledby="hero-title" class="relative overflow-hidden">
@@ -35,8 +36,8 @@
         <div data-reveal style="--reveal-delay:120ms" class="relative min-w-0">
             <div data-parallax data-speed="-0.1">
                 <div class="relative">
-                    <div aria-hidden="true" class="absolute -inset-3 -z-10 rounded-[2rem] bg-gradient-brand opacity-20 blur-2xl"></div>
-                    <img src="{{ asset(config('school.hero.image')) }}" alt="{{ config('school.hero.image_alt') }}" width="1280" height="960" class="aspect-[4/3] w-full rounded-[1.75rem] object-cover shadow-lift">
+                    <div aria-hidden="true" class="absolute -inset-3 -z-10 rounded-4xl bg-gradient-brand opacity-20 blur-2xl"></div>
+                    <img src="{{ asset('storage/' . $heroImage) }}" alt="{{ config('school.hero.image_alt') }}" width="1280" height="960" class="aspect-4/3 w-full rounded-[1.75rem] object-cover shadow-lift">
                 </div>
             </div>
             <div class="mt-4 flex justify-center lg:absolute lg:-bottom-8 lg:-left-6 lg:mt-0 lg:justify-start">

@@ -40,6 +40,17 @@ class SettingForm
                     ])
                     ->columns(2)
                     ->collapsible(),
+                Section::make('Gambar Hero')
+                    ->schema([
+                        FileUpload::make('hero_image')
+                            ->image()
+                            ->disk('public')
+                            ->directory('images/hero')
+                            ->visibility('public')
+                            ->maxSize(2048)
+                            ->preserveFilenames(),
+                    ])
+                    ->collapsible(),
                 Section::make('Kepala Sekolah')
                     ->schema([
                         TextInput::make('principal_name'),
@@ -83,25 +94,7 @@ class SettingForm
                     ])
                     ->columns(2)
                     ->collapsible(),
-                Section::make('Gambar Hero')
-                    ->schema([
-                        FileUpload::make('hero_image')
-                            ->image(),
-                    ]),
             ])
             ->columns(1);
-        //     Textarea::make('address')
-        //         ->columnSpanFull(),
-        //     TextInput::make('phone')
-        //         ->tel(),
-        //     TextInput::make('email')
-        //         ->label('Email address')
-        //         ->email(),
-        //     Textarea::make('maps')
-        //         ->columnSpanFull(),
-        //     TextInput::make('facebook'),
-        //     TextInput::make('instagram'),
-        //     TextInput::make('youtube'),
-        // ]);
     }
 }
