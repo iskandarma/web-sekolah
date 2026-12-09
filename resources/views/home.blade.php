@@ -4,7 +4,7 @@
     <x-home.hero-section />
     <x-home.principal-message :excerpt="true" />
     <x-home.statistics />
-    <x-home.latest-news />
+    <x-home.latest-news :items="$latestNews ?? collect()" />
     <x-home.upcoming-events />
     <x-home.gallery />
     <x-home.cta-section />

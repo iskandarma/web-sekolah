@@ -1,10 +1,12 @@
 <?php
 
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\NewsController;
 use Illuminate\Support\Facades\Route;
 
 $school = fn () => config('school');
 
-Route::view('/', 'home')->name('home');
+Route::get('/', HomeController::class)->name('home');
 Route::view('/profil', 'profil')->name('profile');
 Route::view('/akademik', 'akademik')->name('academic');
 Route::view('/prestasi', 'prestasi')->name('achievements');
@@ -12,15 +14,9 @@ Route::view('/galeri', 'galeri')->name('gallery.index');
 Route::view('/kontak', 'kontak')->name('contact');
 Route::view('/ppdb', 'ppdb')->name('ppdb');
 
-Route::get('/berita', function () {
-    return view('berita.index');
-})->name('news.index');
-
-Route::get('/berita/{slug}', function (string $slug) {
-    $news = collect(config('school.news'))->firstWhere('slug', $slug);
-    abort_unless($news, 404);
-    return view('berita.show', compact('news'));
-})->name('news.show');
+Route::get('/berita', [NewsController::class, 'index'])->name('news.index');
+Route::get('/berita/kategori/{category:slug}', [NewsController::class, 'index'])->name('news.category');
+Route::get('/berita/{slug}', [NewsController::class, 'show'])->name('news.show');
 
 Route::get('/agenda', function () {
     return view('agenda.index');
