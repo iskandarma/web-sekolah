@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NewsController;
+use App\Http\Controllers\PpdbController;
 use Illuminate\Support\Facades\Route;
 
 $school = fn () => config('school');
@@ -12,7 +13,8 @@ Route::view('/akademik', 'akademik')->name('academic');
 Route::view('/prestasi', 'prestasi')->name('achievements');
 Route::view('/galeri', 'galeri')->name('gallery.index');
 Route::view('/kontak', 'kontak')->name('contact');
-Route::view('/ppdb', 'ppdb')->name('ppdb');
+Route::get('/ppdb', [PpdbController::class, 'index'])->name('ppdb');
+Route::post('/ppdb', [PpdbController::class, 'store'])->name('ppdb.store');
 
 Route::get('/berita', [NewsController::class, 'index'])->name('news.index');
 Route::get('/berita/kategori/{category:slug}', [NewsController::class, 'index'])->name('news.category');
