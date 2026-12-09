@@ -80,17 +80,30 @@ class SettingForm
                 Section::make('Kontak dan Media Sosial')
                     ->schema([
                         Textarea::make('address')
+                            ->label('Alamat Sekolah')
+                            ->rows(3)
                             ->columnSpanFull(),
                         TextInput::make('phone')
+                            ->label('Nomor Telepon')
                             ->tel(),
                         TextInput::make('email')
-                            ->label('Email address')
+                            ->label('Alamat Email')
                             ->email(),
                         Textarea::make('maps')
+                            ->label('Google Maps (Embed / Link)')
+                            ->rows(3)
+                            ->placeholder('Tempel kode <iframe> dari Google Maps atau URL embed/tautan Google Maps')
+                            ->helperText('Untuk menampilkan peta langsung di halaman Kontak, gunakan URL atau kode <iframe> "Sematkan peta" dari Google Maps.')
                             ->columnSpanFull(),
-                        TextInput::make('facebook'),
-                        TextInput::make('instagram'),
-                        TextInput::make('youtube'),
+                        TextInput::make('facebook')
+                            ->label('Facebook')
+                            ->placeholder('https://facebook.com/namasekolah'),
+                        TextInput::make('instagram')
+                            ->label('Instagram')
+                            ->placeholder('https://instagram.com/namasekolah'),
+                        TextInput::make('youtube')
+                            ->label('YouTube')
+                            ->placeholder('https://youtube.com/@namasekolah'),
                     ])
                     ->columns(2)
                     ->collapsible(),
