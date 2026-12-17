@@ -172,52 +172,33 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.remove('overflow-hidden');
   }
 
-  // PPDB form client-side validation
-  const ppdbForm = document.querySelector('[data-ppdb-form]');
-  if (ppdbForm) {
-    ppdbForm.noValidate = true;
+  // Shared client-side inline form validation
+  const validateEmailValue = (value) => {
+    const trimmed = value.trim();
+    if (!trimmed) return 'Alamat email wajib diisi.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) return 'Format alamat email tidak valid.';
+    if (trimmed.length > 150) return 'Alamat email maksimal 150 karakter.';
+    return '';
+  };
 
-    const validators = {
-      name: (value) => {
-        const trimmed = value.trim();
-        if (!trimmed) return 'Nama calon siswa wajib diisi.';
-        if (trimmed.length < 3) return 'Nama calon siswa minimal 3 karakter.';
-        if (trimmed.length > 150) return 'Nama calon siswa maksimal 150 karakter.';
-        return '';
-      },
-      email: (value) => {
-        const trimmed = value.trim();
-        if (!trimmed) return 'Alamat email wajib diisi.';
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) return 'Format alamat email tidak valid.';
-        if (trimmed.length > 150) return 'Alamat email maksimal 150 karakter.';
-        return '';
-      },
-      phone: (value) => {
-        const trimmed = value.trim();
-        if (!trimmed) return 'Nomor telepon wajib diisi.';
-        if (trimmed.length < 8) return 'Nomor telepon minimal 8 karakter.';
-        if (trimmed.length > 25) return 'Nomor telepon maksimal 25 karakter.';
-        const digits = trimmed.replace(/\D/g, '');
-        if (!/^[0-9+\-\s()]+$/.test(trimmed) || digits.length < 8 || digits.length > 15) {
-          return 'Nomor telepon harus berisi 8–15 digit angka yang valid.';
-        }
-        return '';
-      },
-      origin_school: (value) => {
-        const trimmed = value.trim();
-        if (!trimmed) return 'Asal sekolah wajib diisi.';
-        if (trimmed.length < 3) return 'Asal sekolah minimal 3 karakter.';
-        if (trimmed.length > 150) return 'Asal sekolah maksimal 150 karakter.';
-        return '';
-      },
-      message: (value) => {
-        if (value.trim().length > 2000) return 'Catatan tambahan maksimal 2000 karakter.';
-        return '';
-      },
-    };
+  const validatePhoneValue = (value, required) => {
+    const trimmed = value.trim();
+    if (!trimmed) return required ? 'Nomor telepon wajib diisi.' : '';
+    if (trimmed.length < 8) return 'Nomor telepon minimal 8 karakter.';
+    if (trimmed.length > 25) return 'Nomor telepon maksimal 25 karakter.';
+    const digits = trimmed.replace(/\D/g, '');
+    if (!/^[0-9+\-\s()]+$/.test(trimmed) || digits.length < 8 || digits.length > 15) {
+      return 'Nomor telepon harus berisi 8–15 digit angka yang valid.';
+    }
+    return '';
+  };
+
+  const attachFormValidation = (form, validators) => {
+    if (!form) return;
+    form.noValidate = true;
 
     const setFieldError = (field, message) => {
-      const errorEl = ppdbForm.querySelector(`[data-error-for="${field.name}"]`);
+      const errorEl = form.querySelector(`[data-error-for="${field.name}"]`);
       const hasError = message !== '';
       field.setAttribute('aria-invalid', hasError ? 'true' : 'false');
       if (errorEl) {
@@ -234,7 +215,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     Object.keys(validators).forEach((fieldName) => {
-      const field = ppdbForm.elements.namedItem(fieldName);
+      const field = form.elements.namedItem(fieldName);
       if (!field) return;
       field.addEventListener('blur', () => validateField(field));
       field.addEventListener('input', () => {
@@ -244,10 +225,10 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    ppdbForm.addEventListener('submit', (event) => {
+    form.addEventListener('submit', (event) => {
       let firstInvalid = null;
       Object.keys(validators).forEach((fieldName) => {
-        const field = ppdbForm.elements.namedItem(fieldName);
+        const field = form.elements.namedItem(fieldName);
         if (field && !validateField(field) && !firstInvalid) {
           firstInvalid = field;
         }
@@ -258,5 +239,44 @@ document.addEventListener('DOMContentLoaded', () => {
         firstInvalid.focus();
       }
     });
-  }
+  };
+
+  attachFormValidation(document.querySelector('[data-ppdb-form]'), {
+    name: (value) => {
+      const trimmed = value.trim();
+      if (!trimmed) return 'Nama calon siswa wajib diisi.';
+      if (trimmed.length < 3) return 'Nama calon siswa minimal 3 karakter.';
+      if (trimmed.length > 150) return 'Nama calon siswa maksimal 150 karakter.';
+      return '';
+    },
+    email: validateEmailValue,
+    phone: (value) => validatePhoneValue(value, true),
+    origin_school: (value) => {
+      const trimmed = value.trim();
+      if (!trimmed) return 'Asal sekolah wajib diisi.';
+      if (trimmed.length < 3) return 'Asal sekolah minimal 3 karakter.';
+      if (trimmed.length > 150) return 'Asal sekolah maksimal 150 karakter.';
+      return '';
+    },
+    message: (value) => (value.trim().length > 2000 ? 'Catatan tambahan maksimal 2000 karakter.' : ''),
+  });
+
+  attachFormValidation(document.querySelector('[data-contact-form]'), {
+    name: (value) => {
+      const trimmed = value.trim();
+      if (!trimmed) return 'Nama lengkap wajib diisi.';
+      if (trimmed.length < 3) return 'Nama lengkap minimal 3 karakter.';
+      if (trimmed.length > 150) return 'Nama lengkap maksimal 150 karakter.';
+      return '';
+    },
+    email: validateEmailValue,
+    phone: (value) => validatePhoneValue(value, false),
+    message: (value) => {
+      const trimmed = value.trim();
+      if (!trimmed) return 'Pesan wajib diisi.';
+      if (trimmed.length < 10) return 'Pesan minimal 10 karakter.';
+      if (trimmed.length > 2000) return 'Pesan maksimal 2000 karakter.';
+      return '';
+    },
+  });
 });

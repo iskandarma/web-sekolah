@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NewsController;
@@ -13,7 +14,8 @@ Route::view('/profil', 'profil')->name('profile');
 Route::view('/akademik', 'akademik')->name('academic');
 Route::view('/prestasi', 'prestasi')->name('achievements');
 Route::get('/galeri', [GalleryController::class, 'index'])->name('gallery.index');
-Route::view('/kontak', 'kontak')->name('contact');
+Route::get('/kontak', [ContactController::class, 'index'])->name('contact');
+Route::post('/kontak', [ContactController::class, 'store'])->name('contact.store');
 Route::get('/ppdb', [PpdbController::class, 'index'])->name('ppdb');
 Route::post('/ppdb', [PpdbController::class, 'store'])->name('ppdb.store');
 
