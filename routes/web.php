@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\AcademicController;
+use App\Http\Controllers\AchievementController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\GalleryController;
@@ -12,8 +14,9 @@ $school = fn () => config('school');
 
 Route::get('/', HomeController::class)->name('home');
 Route::view('/profil', 'profil')->name('profile');
-Route::view('/akademik', 'akademik')->name('academic');
-Route::view('/prestasi', 'prestasi')->name('achievements');
+Route::get('/akademik', [AcademicController::class, 'index'])->name('academic');
+Route::get('/akademik/{slug}', [AcademicController::class, 'show'])->name('academic.show');
+Route::get('/prestasi', [AchievementController::class, 'index'])->name('achievements');
 Route::get('/galeri', [GalleryController::class, 'index'])->name('gallery.index');
 Route::get('/kontak', [ContactController::class, 'index'])->name('contact');
 Route::post('/kontak', [ContactController::class, 'store'])->name('contact.store');
