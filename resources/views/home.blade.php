@@ -5,7 +5,7 @@
     <x-home.principal-message :excerpt="true" />
     <x-home.statistics />
     <x-home.latest-news :items="$latestNews ?? collect()" />
-    <x-home.upcoming-events />
+    <x-home.upcoming-events :items="$upcomingEvents ?? collect()" />
     <x-home.gallery :items="$latestGallery ?? collect()" />
     <x-home.cta-section />
 </x-layouts.public>

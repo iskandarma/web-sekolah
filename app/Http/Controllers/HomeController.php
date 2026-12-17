@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Event;
 use App\Models\Gallery;
 use App\Models\News;
 use Illuminate\Contracts\View\View;
@@ -21,6 +22,16 @@ class HomeController extends Controller
                 ->get()
             : collect();
 
+        $upcomingEvents = Schema::hasTable('events')
+            ? Event::query()
+                ->published()
+                ->upcoming()
+                ->orderBy('event_date')
+                ->orderBy('id')
+                ->limit(4)
+                ->get()
+            : collect();
+
         $latestGallery = Schema::hasTable('galleries')
             ? Gallery::query()
                 ->published()
@@ -30,6 +41,6 @@ class HomeController extends Controller
                 ->get()
             : collect();
 
-        return view('home', compact('latestNews', 'latestGallery'));
+        return view('home', compact('latestNews', 'upcomingEvents', 'latestGallery'));
     }
 }
