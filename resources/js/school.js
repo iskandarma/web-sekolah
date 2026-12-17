@@ -146,13 +146,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalImage = document.getElementById('gallery-modal-image');
   const modalTitle = document.getElementById('gallery-modal-title');
   const modalMeta = document.getElementById('gallery-modal-meta');
+  const modalDescription = document.getElementById('gallery-modal-description');
   document.querySelectorAll('[data-gallery-open]').forEach(button => {
     button.addEventListener('click', () => {
       if (!modal) return;
       modalImage.src = button.dataset.image || '';
-      modalImage.alt = button.dataset.title || '';
+      modalImage.alt = button.dataset.alt || button.dataset.title || '';
       modalTitle.textContent = button.dataset.title || '';
-      modalMeta.textContent = `${button.dataset.category || ''} • ${button.dataset.date || ''}`;
+      modalMeta.textContent = [button.dataset.category, button.dataset.date].filter(Boolean).join(' • ');
+      if (modalDescription) {
+        const desc = button.dataset.description || '';
+        modalDescription.textContent = desc;
+        modalDescription.classList.toggle('hidden', desc === '');
+      }
       modal.hidden = false;
       document.body.classList.add('overflow-hidden');
     });

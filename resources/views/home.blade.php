@@ -6,6 +6,6 @@
     <x-home.statistics />
     <x-home.latest-news :items="$latestNews ?? collect()" />
     <x-home.upcoming-events />
-    <x-home.gallery />
+    <x-home.gallery :items="$latestGallery ?? collect()" />
     <x-home.cta-section />
 </x-layouts.public>

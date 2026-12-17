@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Gallery;
 use App\Models\News;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Schema;
@@ -20,6 +21,15 @@ class HomeController extends Controller
                 ->get()
             : collect();
 
-        return view('home', compact('latestNews'));
+        $latestGallery = Schema::hasTable('galleries')
+            ? Gallery::query()
+                ->published()
+                ->orderByDesc('taken_at')
+                ->orderByDesc('id')
+                ->limit(6)
+                ->get()
+            : collect();
+
+        return view('home', compact('latestNews', 'latestGallery'));
     }
 }
